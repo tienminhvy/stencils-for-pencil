@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<p:Collections xmlns="http://www.w3.org/2000/svg"
+	xmlns:xul="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
+	xmlns:html="http://www.w3.org/1999/xhtml"
+	xmlns:svg="http://www.w3.org/2000/svg"
+	xmlns:xlink="http://www.w3.org/1999/xlink"
+	xmlns:p="http://www.evolus.vn/Namespace/Pencil">
+<p:Collection p:Id="erd_(groups)" p:Name="ERD (Groups)" p:Description="" p:Author="" p:InfoUrl="">
+<p:Groups>
+	<p:Group p:Id="weak_entity_1735619468518" p:Name="Weak Entity" p:Icon="null">
+		<p:Content>
+			<g xmlns="http://www.w3.org/2000/svg" xmlns:p="http://www.evolus.vn/Namespace/Pencil" p:type="Group" transform="matrix(1,0,0,1,294,101)" id="65bb19a0688146a0bfd75f5f23566937" p:sizing-gow="190" p:sizing-goh="55" style="visibility: visible;" p:symbolName="Weak Entity" p:private-def-id="weak_entity_1735619468518"><g xmlns="http://www.w3.org/2000/svg" xmlns:p="http://www.evolus.vn/Namespace/Pencil" p:type="Shape" p:def="Evolus.Common:RoundedRect" id="23c1f1e911c046919005343994f2d91b" transform="matrix(1,0,0,1,-1,-1)" style="visibility: visible;" p:sizing-ox="0" p:sizing-oy="0" p:sizing-ow="192" p:sizing-oh="57"><p:metadata><p:property name="box"><![CDATA[192,57]]></p:property><p:property name="withBlur"><![CDATA[false]]></p:property><p:property name="radius"><![CDATA[0,0]]></p:property><p:property name="textPadding"><![CDATA[0,7]]></p:property><p:property name="fillColor"><![CDATA[#FFFFFFFF]]></p:property><p:property name="strokeColor"><![CDATA[#1B3280FF]]></p:property><p:property name="strokeStyle"><![CDATA[2|]]></p:property><p:property name="textContent"><![CDATA[]]></p:property><p:property name="textFont"><![CDATA["Liberation Sans",Arial,sans-serif|normal|normal|16px|none|0]]></p:property><p:property name="textColor"><![CDATA[#000000FF]]></p:property><p:property name="textAlign"><![CDATA[1,1]]></p:property></p:metadata>
+
+            <defs>
+                <rect width="190" height="55" rx="0" ry="0" x="0" y="0" style="stroke-width: 2; fill: rgb(255, 255, 255); fill-opacity: 1; stroke: rgb(27, 50, 128); stroke-opacity: 1;" p:name="rrRect" id="f3d2b2c132b24f1e82a2fd3b592f7b19" transform="translate(1,1)"/>
+                <filter height="1.2558399" y="-0.12792" width="1.06396" x="-0.03198" p:name="shadingFilter" id="07b5eb9aa8794c18bd995b4d69556825">
+                    <feGaussianBlur stdDeviation="1" in="SourceAlpha"/>
+                </filter>
+            </defs>
+            <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#f3d2b2c132b24f1e82a2fd3b592f7b19" transform="translate(2, 2)" p:filter="url(#07b5eb9aa8794c18bd995b4d69556825)" style="opacity: 0.5; visibility: hidden; display: none;" p:heavy="true" p:name="bgCopy" id="8b8cce9da5904081a8198f01adc23cc9"/>
+            <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#f3d2b2c132b24f1e82a2fd3b592f7b19"/>
+            <foreignObject x="7" y="29" width="178" height="0" p:name="text" id="4c6151f83d6c4eeb8f8849606ce45a06" style="font-family: &quot;Liberation Sans&quot;, Arial, sans-serif; font-size: 16px; font-weight: normal; font-style: normal; text-decoration: none; fill: rgb(0, 0, 0); fill-opacity: 1; color: rgb(0, 0, 0); text-align: center;"><div xmlns="http://www.w3.org/1999/xhtml"></div></foreignObject>
+        </g><g xmlns="http://www.w3.org/2000/svg" xmlns:p="http://www.evolus.vn/Namespace/Pencil" p:type="Shape" p:def="Evolus.Common:RoundedRect" id="da7c2fd29bf446f4806c69d5e529369a" transform="matrix(1,0,0,1,4,5)" style="visibility: visible;" p:sizing-ox="5" p:sizing-oy="6" p:sizing-ow="181" p:sizing-oh="45"><p:metadata><p:property name="box"><![CDATA[181,45]]></p:property><p:property name="withBlur"><![CDATA[false]]></p:property><p:property name="radius"><![CDATA[0,0]]></p:property><p:property name="textPadding"><![CDATA[0,6]]></p:property><p:property name="fillColor"><![CDATA[#FFFFFFFF]]></p:property><p:property name="strokeColor"><![CDATA[#1B3280FF]]></p:property><p:property name="strokeStyle"><![CDATA[2|]]></p:property><p:property name="textContent"><![CDATA[Weak Entity]]></p:property><p:property name="textFont"><![CDATA["Liberation Sans",Arial,sans-serif|normal|normal|16px|none|0]]></p:property><p:property name="textColor"><![CDATA[#000000FF]]></p:property><p:property name="textAlign"><![CDATA[1,1]]></p:property></p:metadata>
+
+            <defs>
+                <rect width="179" height="43" rx="0" ry="0" x="0" y="0" style="stroke-width: 2; fill: rgb(255, 255, 255); fill-opacity: 1; stroke: rgb(27, 50, 128); stroke-opacity: 1;" p:name="rrRect" id="6e187050602747f0bb580b325bcc39ac" transform="translate(1,1)"/>
+                <filter height="1.2558399" y="-0.12792" width="1.06396" x="-0.03198" p:name="shadingFilter" id="24095c4d453748f38854e107e1cf5a1e">
+                    <feGaussianBlur stdDeviation="1" in="SourceAlpha"/>
+                </filter>
+            </defs>
+            <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#6e187050602747f0bb580b325bcc39ac" transform="translate(2, 2)" p:filter="url(#24095c4d453748f38854e107e1cf5a1e)" style="opacity: 0.5; visibility: hidden; display: none;" p:heavy="true" p:name="bgCopy" id="8becd70bb997411cb92422a7d1279cd6"/>
+            <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#6e187050602747f0bb580b325bcc39ac"/>
+            <foreignObject x="6" y="11" width="169" height="23" p:name="text" id="6ee52df9383744da8b645a4fe3406f72" style="font-family: &quot;Liberation Sans&quot;, Arial, sans-serif; font-size: 16px; font-weight: normal; font-style: normal; text-decoration: none; fill: rgb(0, 0, 0); fill-opacity: 1; color: rgb(0, 0, 0); text-align: center;"><div xmlns="http://www.w3.org/1999/xhtml">Weak Entity</div></foreignObject>
+        </g></g>
+		</p:Content>
+	</p:Group>
+<p:Group p:Id="multivalued_attribute_1735619468520" p:Name="Multivalued Attribute" p:Icon="null">
+		<p:Content>
+			<g xmlns="http://www.w3.org/2000/svg" xmlns:p="http://www.evolus.vn/Namespace/Pencil" p:type="Group" transform="matrix(1,0,0,1,686,93)" id="353d765c3b444d139944626a7686b7b3" p:sizing-gow="140" p:sizing-goh="71" style="visibility: visible;" p:symbolName="Multivalued Attribute" p:private-def-id="multivalued_attribute_1735619468520"><g p:type="Shape" p:def="Evolus.Common:ms-oval" id="179c36d872bb4f63a2485383f11be3ea" transform="matrix(1,0,0,1,0,0)" style="visibility: visible;" p:sizing-ox="0" p:sizing-oy="0" p:sizing-ow="140" p:sizing-oh="71"><p:metadata><p:property name="box"><![CDATA[140,71]]></p:property><p:property name="textPadding"><![CDATA[0,18]]></p:property><p:property name="fillColor"><![CDATA[#FFFFFFFF]]></p:property><p:property name="strokeColor"><![CDATA[#1B3280FF]]></p:property><p:property name="strokeStyle"><![CDATA[2|]]></p:property><p:property name="textContent"><![CDATA[]]></p:property><p:property name="textFont"><![CDATA["Liberation Sans",Arial,sans-serif|normal|normal|13px|none|0]]></p:property><p:property name="textColor"><![CDATA[#000000FF]]></p:property><p:property name="textAlign"><![CDATA[1,1]]></p:property></p:metadata>
+            <ellipse style="stroke-linejoin: round; stroke: rgb(27, 50, 128); stroke-opacity: 1; stroke-width: 2; fill: rgb(255, 255, 255); fill-opacity: 1;" p:name="ellipse" id="e1e9f1ecb48b4bd09a27760f4ea44974" transform="translate(0,0)" cx="70" cy="35.5" rx="70" ry="35.5"/>
+            <foreignObject x="18" y="36" width="104" height="0" p:name="text" id="b792b8b356ec4b52b3839198dec1c588" style="font-family: &quot;Liberation Sans&quot;, Arial, sans-serif; font-size: 13px; font-weight: normal; font-style: normal; text-decoration: none; fill: rgb(0, 0, 0); fill-opacity: 1; color: rgb(0, 0, 0); text-align: center;"><div xmlns="http://www.w3.org/1999/xhtml"></div></foreignObject>
+        </g><g xmlns="http://www.w3.org/2000/svg" xmlns:p="http://www.evolus.vn/Namespace/Pencil" p:type="Shape" p:def="Evolus.Common:ms-oval" id="dee64104cf2d43efb1f9cdb1e58adce2" transform="matrix(1,0,0,1,9,6)" style="visibility: visible;" p:sizing-ox="9" p:sizing-oy="6" p:sizing-ow="122" p:sizing-oh="57"><p:metadata><p:property name="box"><![CDATA[122,57]]></p:property><p:property name="textPadding"><![CDATA[0,14]]></p:property><p:property name="fillColor"><![CDATA[#FFFFFFFF]]></p:property><p:property name="strokeColor"><![CDATA[#1B3280FF]]></p:property><p:property name="strokeStyle"><![CDATA[2|]]></p:property><p:property name="textContent"><![CDATA[Multivalued Attribute]]></p:property><p:property name="textFont"><![CDATA["Liberation Sans",Arial,sans-serif|normal|normal|13px|none|0]]></p:property><p:property name="textColor"><![CDATA[#000000FF]]></p:property><p:property name="textAlign"><![CDATA[1,1]]></p:property></p:metadata>
+            <ellipse style="stroke-linejoin: round; stroke: rgb(27, 50, 128); stroke-opacity: 1; stroke-width: 2; fill: rgb(255, 255, 255); fill-opacity: 1;" p:name="ellipse" id="81b0e980d01842248b48b37fed3a1e1c" transform="translate(0,0)" cx="61" cy="28.5" rx="61" ry="28.5"/>
+            <foreignObject x="14" y="10" width="94" height="37" p:name="text" id="9e233044dee843428bfaa1f0086a0ca0" style="font-family: &quot;Liberation Sans&quot;, Arial, sans-serif; font-size: 13px; font-weight: normal; font-style: normal; text-decoration: none; fill: rgb(0, 0, 0); fill-opacity: 1; color: rgb(0, 0, 0); text-align: center;"><div xmlns="http://www.w3.org/1999/xhtml">Multivalued Attribute</div></foreignObject>
+        </g></g>
+		</p:Content>
+	</p:Group>
+</p:Groups>
+</p:Collection>
+</p:Collections>
