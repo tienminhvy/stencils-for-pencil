@@ -13,7 +13,28 @@
         stencilDebug("collection list");
         collection.VIA_LENGTH = 10;
 
-        collection.addNewAttribute = function () {
+        collection.addNewAttribute = function (canvas, type) {
+            var selectedTarget, loc, def;
+
+            selectedTarget = canvas.getSelectedTargets()[0].svg;
+            loc = canvas.getEventLocation(event, "withoutZoom");
+
+            switch(type) {
+                case "multivalued":
+                    def = CollectionManager.shapeDefinition.locateDefinition("vy.tien.ERD:MultivaluedAttribute");
+                    break;
+
+                case "key":
+                    def = CollectionManager.shapeDefinition.locateDefinition("vy.tien.ERD:KeyAttribute");
+                    break;
+
+                default:
+                    def = CollectionManager.shapeDefinition.locateDefinition("vy.tien.ERD:Attribute");
+                    break;
+            }
+            canvas.insertShapeImpl_(def, new Bound(loc.x, loc.y, null, null));
+        }
+        collection.addNewRelationship = function (type) {
 
         }
         
@@ -74,6 +95,20 @@
             </PropertyGroup>
         </Properties>
         <Actions>
+            <Action id="addNewAttribute" displayName="Add new Attribute">
+                <Impl>
+                    <![CDATA[
+                        return this.def.collection.addNewAttribute(this.canvas);
+                    ]]>
+                </Impl>
+            </Action>
+            <Action id="addNewKeyAttribute" displayName="Add new Key Attribute">
+                <Impl>
+                    <![CDATA[
+                        return this.def.collection.addNewAttribute(this.canvas);
+                    ]]>
+                </Impl>
+            </Action>
             <Action id="getConnectorOutlets">
                 <Impl>
                 <![CDATA[
@@ -382,7 +417,7 @@
         </p:Content>
     </Shape>
 
-    <Shortcut to="Attribute" displayName="Derived Attribute" icon="icons/derivedattribute.png">
+    <Shortcut id="DerivedAttribute" to="Attribute" displayName="Derived Attribute" icon="icons/derivedattribute.png">
         <PropertyValue name="box">150,57</PropertyValue>
         <PropertyValue name="fillColor"><E>$$fillColor</E></PropertyValue>
         <PropertyValue name="strokeColor"><E>$$strokeColor</E></PropertyValue>
@@ -390,7 +425,7 @@
         <PropertyValue name="textContent">Derived Attribute</PropertyValue>
         <PropertyValue name="textFont"><E>$$defaultTextFontAttr</E></PropertyValue>
     </Shortcut>
-    <Shortcut to="Attribute" displayName="Key Attribute" icon="icons/keyattribute.png">
+    <Shortcut id="KeyAttribute" to="Attribute" displayName="Key Attribute" icon="icons/keyattribute.png">
         <PropertyValue name="box">150,57</PropertyValue>
         <PropertyValue name="fillColor"><E>$$fillColor</E></PropertyValue>
         <PropertyValue name="strokeColor"><E>$$strokeColor</E></PropertyValue>
