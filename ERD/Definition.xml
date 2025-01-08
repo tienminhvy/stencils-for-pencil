@@ -29,8 +29,8 @@
 
     <Properties>
         <PropertyGroup name="Text">
-            <Property name="defaultTextFontEntity" type="Font" displayName="Default Font for Entity">"Liberation Sans",Arial,sans-serif|normal|normal|16px</Property>
-            <Property name="defaultTextFontAttr" type="Font" displayName="Default Font for Attribute">"Liberation Sans",Arial,sans-serif|normal|normal|13px</Property>
+            <Property name="defaultTextFontEntity" type="Font" displayName="Default Font for Entity">Arial,"Liberation Sans",sans-serif|bold|normal|16px</Property>
+            <Property name="defaultTextFontAttr" type="Font" displayName="Default Font for Attribute">Arial,"Liberation Sans",sans-serif|bold|normal|13px</Property>
             <Property name="defaultTextColor" type="Color" displayName="Default Text Color">#000000</Property>
         </PropertyGroup>
         <PropertyGroup name="Border">
@@ -562,7 +562,7 @@
 
     <!-- Weak Relationship -->
 
-    <Shape id="WeakRelationship" displayName="Weak Relationship" icon="icons/relationship.png">
+    <Shape id="WeakRelationship" displayName="Weak Relationship" icon="icons/weakrelationship.png">
         <Properties>
             <PropertyGroup name="Relationships">
                 <Property name="topText" displayName="Top relationship type" type="Enum" p:enumValues="['(0,1)|(0,1)', '(0,n)|(0,n)', '(1,1)|(1,1)', '(1,n)|(1,n)']">(0,1)</Property>
