@@ -566,9 +566,13 @@
         <Properties>
             <PropertyGroup name="Relationships">
                 <Property name="topText" displayName="Top relationship type" type="Enum" p:enumValues="['(0,1)|(0,1)', '(0,n)|(0,n)', '(1,1)|(1,1)', '(1,n)|(1,n)']">(0,1)</Property>
+                <Property name="topAttributeType" displayName="Top Attribute type" type="Enum" p:enumValues="['weak|Weak Attribute', 'other|Other']">weak</Property>
                 <Property name="bottomText" displayName="Bottom relationship type" type="Enum" p:enumValues="['(0,1)|(0,1)', '(0,n)|(0,n)', '(1,1)|(1,1)', '(1,n)|(1,n)']">(0,1)</Property>
+                <Property name="bottomAttributeType" displayName="Bottom Attribute type" type="Enum" p:enumValues="['weak|Weak Attribute', 'other|Other']">weak</Property>
                 <Property name="leftText" displayName="Left relationship type" type="Enum" p:enumValues="['(0,1)|(0,1)', '(0,n)|(0,n)', '(1,1)|(1,1)', '(1,n)|(1,n)']">(0,1)</Property>
+                <Property name="leftAttributeType" displayName="Left Attribute type" type="Enum" p:enumValues="['weak|Weak Attribute', 'other|Other']">weak</Property>
                 <Property name="rightText" displayName="Right relationship type" type="Enum" p:enumValues="['(0,1)|(0,1)', '(0,n)|(0,n)', '(1,1)|(1,1)', '(1,n)|(1,n)']">(0,1)</Property>
+                <Property name="rightAttributeType" displayName="Right Attribute type" type="Enum" p:enumValues="['weak|Weak Attribute', 'other|Other']">weak</Property>
                 <Property displayName="Text Font" name="optionTextFont" type="Font">
                     <E>$$defaultTextFontAttr</E>
                 </Property>
@@ -669,22 +673,57 @@
             <For ref="topArrow">
                 <StrokeColor>$strokeColor</StrokeColor>
                 <StrokeStyle>StrokeStyle.fromString("2|")</StrokeStyle>
-                <D>arrowTo([$outputPin1Origin, $outputPin1Origin.translate(0, 0 - collection.VIA_LENGTH)], $outputPin1, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH, false, false, false, true, 0)</D>
+                <D><![CDATA[
+                    if ($rightAttributeType == "weak" && $outputPin1.meta) {[
+                        arrowTo([$outputPin1Origin], $outputPin1, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH*0, false, false, false, true, 0),
+                        M($outputPin1.x + 6, $outputPin1.y),
+                        L($outputPin1Origin.x + 6, $outputPin1Origin.y + 2)
+                    ]} else {
+                        arrowTo([$outputPin1Origin, $outputPin1Origin.translate(0, 0 - collection.VIA_LENGTH)], $outputPin1, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH, false, false, false, true, 0)
+                    }
+                ]]></D>
             </For>
-            <For ref="rightArrow">
-                <StrokeColor>$strokeColor</StrokeColor>
-                <StrokeStyle>StrokeStyle.fromString("2|")</StrokeStyle>
-                <D>arrowTo([$outputPin2Origin, $outputPin2Origin.translate(0 + collection.VIA_LENGTH, 0)], $outputPin2, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH, false, false, false, true, 0)</D>
-            </For>
+
             <For ref="bottomArrow">
                 <StrokeColor>$strokeColor</StrokeColor>
                 <StrokeStyle>StrokeStyle.fromString("2|")</StrokeStyle>
-                <D>arrowTo([$outputPin3Origin, $outputPin3Origin.translate(0, 0 + collection.VIA_LENGTH)], $outputPin3, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH, false, false, false, true, 0)</D>
+                <D><![CDATA[
+                    if ($rightAttributeType == "weak" && $outputPin3.meta) {[
+                        arrowTo([$outputPin3Origin], $outputPin3, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH*0, false, false, false, true, 0),
+                        M($outputPin3.x + 6, $outputPin3.y),
+                        L($outputPin3Origin.x + 6, $outputPin3Origin.y - 2)
+                    ]} else {
+                        arrowTo([$outputPin3Origin, $outputPin3Origin.translate(0, 0 + collection.VIA_LENGTH)], $outputPin3, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH, false, false, false, true, 0)
+                    }
+                ]]></D>
             </For>
+
+            <For ref="rightArrow">
+                <StrokeColor>$strokeColor</StrokeColor>
+                <StrokeStyle>StrokeStyle.fromString("2|")</StrokeStyle>
+                <D><![CDATA[
+                    if ($rightAttributeType == "weak" && $outputPin2.meta) {[
+                        arrowTo([$outputPin2Origin], $outputPin2, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH*0, false, false, false, true, 0),
+                        M($outputPin2.x, $outputPin2.y + 6),
+                        L($outputPin2Origin.x - 10, $outputPin2Origin.y + 6)
+                    ]} else {
+                        arrowTo([$outputPin2Origin, $outputPin2Origin.translate(0 + collection.VIA_LENGTH, 0)], $outputPin2, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH, false, false, false, true, 0)
+                    }
+                ]]></D>
+            </For>
+
             <For ref="leftArrow">
                 <StrokeColor>$strokeColor</StrokeColor>
                 <StrokeStyle>StrokeStyle.fromString("2|")</StrokeStyle>
-                <D>arrowTo([$outputPin4Origin, $outputPin4Origin.translate(0 - collection.VIA_LENGTH, 0)], $outputPin4, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH, false, false, false, true, 0)</D>
+                <D><![CDATA[
+                    if ($leftAttributeType == "weak" && $outputPin4.meta) {[
+                        arrowTo([$outputPin4Origin, $outputPin4Origin.translate(0 - collection.VIA_LENGTH, 0)], $outputPin4, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH, false, false, false, true, 0),
+                        M($outputPin4.x, $outputPin4.y + 6),
+                        L($outputPin4Origin.x + 10, $outputPin4Origin.y + 6)
+                    ]} else {
+                        arrowTo([$outputPin4Origin, $outputPin4Origin.translate(0 - collection.VIA_LENGTH, 0)], $outputPin4, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH, false, false, false, true, 0)
+                    }
+                ]]></D>
             </For>
 
             <For ref="outerDiamond">
