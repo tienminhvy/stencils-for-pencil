@@ -8,6 +8,33 @@
     description="List of shapes in an ER diagram (ERD)."
     author="vy.tien@evolus.vn"
     url="https://pencil.evolus.vn">
+    
+    <Script comments="Extra script"><![CDATA[
+        stencilDebug("collection list");
+        collection.VIA_LENGTH = 10;
+        
+        collection.addNewAttribute = function () {
+            var def, loc;
+            loc = this.canvas.getEventLocation(event, "withoutZoom");
+            
+            // Attribute
+            def = CollectionManager.shapeDefinition.locateDefinition("vy.tien.ERD:Attribute");
+            this.canvas.insertShapeImpl_(def, new Bound(loc.x, loc.y, null, null));
+
+            // Arrow
+            this.canvas.insertShapeImpl_(this.getArrowDef(), new Bound(loc.x, loc.y, null, null));
+        }
+
+        collection.getArrowDef = function (mode) {
+            if (!mode) mode = "straight";
+            def = CollectionManager.shapeDefinition.locateDefinition("Evolus.Common:arrow");
+            def.getProperty("mode").initialValue = new Enum(mode);
+            def.getProperty("withStartArrow").initialValue = new Bool(false);
+            def.getProperty("withEndArrow").initialValue = new Bool(false);
+            return def;
+        }
+    ]]></Script>
+
     <Properties>
         <PropertyGroup name="Text">
             <Property name="defaultTextFontEntity" type="Font" displayName="Default Font for Entity">"Liberation Sans",Arial,sans-serif|normal|normal|16px</Property>
@@ -23,14 +50,74 @@
         </PropertyGroup>
     </Properties>
     
-    <Shortcut to="Evolus.Common:RoundedRect" displayName="Entity" icon="icons/entity.png">
-        <PropertyValue name="box">181,45</PropertyValue>
-        <PropertyValue name="textPadding">0,6</PropertyValue>
-        <PropertyValue name="fillColor"><E>$$fillColor</E></PropertyValue>
-        <PropertyValue name="strokeColor"><E>$$strokeColor</E></PropertyValue>
-        <PropertyValue name="textContent">Entity</PropertyValue>
-        <PropertyValue name="textFont"><E>$$defaultTextFontEntity</E></PropertyValue>
-    </Shortcut>
+    <!-- Entity -->
+
+    <Shape id="Entity" displayName="Entity" icon="icons/entity.png">
+        <Properties>
+            <PropertyGroup>
+                <Property name="box" type="Dimension">181,45</Property>
+                <Property name="a" displayName="handle1" type="Handle" p:lockX="true" p:minY="0" p:maxY="$box.h/2" p:minX="$box.w/2" p:maxX="$box.w/2">50,0</Property>
+            </PropertyGroup>
+            <PropertyGroup name="Background">
+                <Property name="fillColor" displayName="Background Color" type="Color">
+                    <E>$$fillColor</E>
+                </Property>
+            </PropertyGroup>
+            <PropertyGroup name="Border">
+                <Property name="strokeColor" displayName="Border Color" type="Color">
+                    <E>$$strokeColor</E>
+                </Property>
+                <Property name="strokeStyle" displayName="Border Style" type="StrokeStyle">
+                    <E>$$strokeStyle</E>
+                </Property>
+            </PropertyGroup>
+            <PropertyGroup name="Text">
+                <Property name="textContent" displayName="Text Content" type="PlainText">Entity</Property>
+                <Property name="textFont" displayName="Default Font" type="Font">
+                    <E>$$defaultTextFontEntity</E>
+                </Property>
+                <Property name="textColor" displayName="Text Color" type="Color">
+                    <E>$$defaultTextColor</E>
+                </Property>
+                <Property name="textAlign" displayName="Text Align" type="Alignment">1,1</Property>
+            </PropertyGroup>
+        </Properties>
+        <Actions>
+            <Action id="addNewAttribute" displayName="Add new Attribute">
+                <Impl>
+                    <![CDATA[
+                        selectedTargets = this.canvas.getSelectedTargets();
+                        var parent = selectedTargets[0];
+
+                        parent.def.collection.addNewAttribute();
+                    ]]>
+                </Impl>
+            </Action>
+        </Actions>
+        <Behaviors>
+            <For ref="rect">
+                <Fill>$fillColor</Fill>
+                <StrokeColor>$strokeColor</StrokeColor>
+                <StrokeStyle>$strokeStyle</StrokeStyle>
+                <Box>$box</Box>
+            </For>
+            <For ref="text">
+                <Font>$textFont</Font>
+                <Fill>$textColor</Fill>
+                <Color>$textColor</Color>
+                <PlainTextContent>
+                    <Arg>$textContent</Arg>
+                    <Arg>new Bound(0 , $a.y, $box.w, $box.h - $a.y)</Arg>
+                    <Arg>$textAlign</Arg>
+                </PlainTextContent>
+            </For>
+        </Behaviors>
+        <p:Content xmlns:p="http://www.evolus.vn/Namespace/Pencil"
+            xmlns="http://www.w3.org/2000/svg">
+            <rect id="rect" x="0" y="0" />
+            <text id="text" />
+        </p:Content>
+    </Shape>
 
     <!-- Weak Entity -->
 
@@ -96,14 +183,66 @@
         </p:Content>
     </Shape>
 
-    <Shortcut to="Evolus.Common:ms-oval" displayName="Attribute" icon="icons/attribute.png">
-        <PropertyValue name="box">122,57</PropertyValue>
-        <PropertyValue name="textPadding">0,14</PropertyValue>
-        <PropertyValue name="fillColor"><E>$$fillColor</E></PropertyValue>
-        <PropertyValue name="strokeColor"><E>$$strokeColor</E></PropertyValue>
-        <PropertyValue name="textContent">Attribute</PropertyValue>
-        <PropertyValue name="textFont"><E>$$defaultTextFontAttr</E></PropertyValue>
-    </Shortcut>
+    <!-- Attribute -->
+
+    <Shape id="Attribute" displayName="Attribute" icon="icons/attribute.png">
+        <Properties>
+            <PropertyGroup>
+                <Property name="box" type="Dimension">150,57</Property>
+                <Property name="a" displayName="handle1" type="Handle" p:lockX="true" p:minY="0" p:maxY="$box.h/2" p:minX="$box.w/2" p:maxX="$box.w/2">50,0</Property>
+            </PropertyGroup>
+            <PropertyGroup name="Background">
+                <Property name="fillColor" displayName="Background Color" type="Color">
+                    <E>$$fillColor</E>
+                </Property>
+            </PropertyGroup>
+            <PropertyGroup name="Border">
+                <Property name="strokeColor" displayName="Border Color" type="Color">
+                    <E>$$strokeColor</E>
+                </Property>
+                <Property name="strokeStyle" displayName="Border Style" type="StrokeStyle">
+                    <E>$$strokeStyle</E>
+                </Property>
+            </PropertyGroup>
+            <PropertyGroup name="Text">
+                <Property name="textContent" displayName="Text Content" type="PlainText">Attribute</Property>
+                <Property name="textFont" displayName="Default Font" type="Font">
+                    <E>$$defaultTextFontAttr</E>
+                </Property>
+                <Property name="textColor" displayName="Text Color" type="Color">
+                    <E>$$defaultTextColor</E>
+                </Property>
+                <Property name="textAlign" displayName="Text Align" type="Alignment">1,1</Property>
+            </PropertyGroup>
+        </Properties>
+        <Behaviors>
+            <For ref="elli">
+                <Fill>$fillColor</Fill>
+                <StrokeColor>$strokeColor</StrokeColor>
+                <StrokeStyle>$strokeStyle</StrokeStyle>
+                <Box>$box</Box>
+                <Radius>
+                    <Arg>100</Arg>
+                    <Arg>100</Arg>
+                </Radius>
+            </For>
+            <For ref="text">
+                <Font>$textFont</Font>
+                <Fill>$textColor</Fill>
+                <Color>$textColor</Color>
+                <PlainTextContent>
+                    <Arg>$textContent</Arg>
+                    <Arg>new Bound(0 , $a.y, $box.w, $box.h - $a.y)</Arg>
+                    <Arg>$textAlign</Arg>
+                </PlainTextContent>
+            </For>
+        </Behaviors>
+        <p:Content xmlns:p="http://www.evolus.vn/Namespace/Pencil"
+            xmlns="http://www.w3.org/2000/svg">
+            <rect id="elli" x="0" y="0" />
+            <text id="text" />
+        </p:Content>
+    </Shape>
 
     <!-- Multivalued Attribute -->
 
