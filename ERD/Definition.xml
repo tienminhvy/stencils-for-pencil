@@ -19,23 +19,68 @@
             selectedTarget = canvas.getSelectedTargets()[0].svg;
             loc = canvas.getEventLocation(event, "withoutZoom");
 
+            def = CollectionManager.shapeDefinition.locateDefinition("vy.tien.ERD:Attribute");
+
+            canvas.insertShapeImpl_(def, new Bound(loc.x, loc.y, null, null));
+            selectedTarget = canvas.getSelectedTargets()[0];
+
             switch(type) {
-                case "multivalued":
-                    def = CollectionManager.shapeDefinition.locateDefinition("vy.tien.ERD:MultivaluedAttribute");
-                    break;
-
                 case "key":
-                    def = CollectionManager.shapeDefinition.locateDefinition("vy.tien.ERD:KeyAttribute");
+                    selectedTarget.setProperty("textContent", RichText.fromString("Key Attribute"));
+                    selectedTarget.setProperty("textFont", Font.fromString("Arial,\"Liberation Sans\",sans-serif|bold|normal|13px|underline"))
                     break;
-
-                default:
-                    def = CollectionManager.shapeDefinition.locateDefinition("vy.tien.ERD:Attribute");
+                case "derived":
+                    selectedTarget.setProperty("textContent", RichText.fromString("Derived Attribute"));
+                    selectedTarget.setProperty("strokeStyle", StrokeStyle.fromString("2|5.5"))
                     break;
             }
+        }
+
+        collection.addNewMultivaluedAttribute = function (canvas, type) {
+            var selectedTarget, loc, def;
+
+            selectedTarget = canvas.getSelectedTargets()[0].svg;
+            loc = canvas.getEventLocation(event, "withoutZoom");
+
+            def = CollectionManager.shapeDefinition.locateDefinition("vy.tien.ERD:MultivaluedAttribute");
+
             canvas.insertShapeImpl_(def, new Bound(loc.x, loc.y, null, null));
         }
-        collection.addNewRelationship = function (type) {
 
+        collection.addNewRelationship = function (canvas, type) {
+            var selectedTarget, loc, def;
+
+            selectedTarget = canvas.getSelectedTargets()[0].svg;
+            loc = canvas.getEventLocation(event, "withoutZoom");
+
+            switch(type) {
+                case "weak":
+                    def = CollectionManager.shapeDefinition.locateDefinition("vy.tien.ERD:WeakRelationship");
+                    break;
+                default:
+                    def = CollectionManager.shapeDefinition.locateDefinition("vy.tien.ERD:Relationship");
+                    break;
+            }
+
+            canvas.insertShapeImpl_(def, new Bound(loc.x, loc.y, null, null));
+        }
+
+        collection.addNewEntity = function (canvas, type) {
+            var selectedTarget, loc, def;
+
+            selectedTarget = canvas.getSelectedTargets()[0].svg;
+            loc = canvas.getEventLocation(event, "withoutZoom");
+
+            switch(type) {
+                case "weak":
+                    def = CollectionManager.shapeDefinition.locateDefinition("vy.tien.ERD:WeakEntity");
+                    break;
+                default:
+                    def = CollectionManager.shapeDefinition.locateDefinition("vy.tien.ERD:Entity");
+                    break;
+            }
+
+            canvas.insertShapeImpl_(def, new Bound(loc.x, loc.y, null, null));
         }
         
         collection.buildConnectorOutletsWith = function (box) {
@@ -95,6 +140,20 @@
             </PropertyGroup>
         </Properties>
         <Actions>
+            <Action id="addNewRelationship" displayName="Add new Relationship">
+                <Impl>
+                    <![CDATA[
+                        return this.def.collection.addNewRelationship(this.canvas);
+                    ]]>
+                </Impl>
+            </Action>
+            <Action id="addNewWeakRelationship" displayName="Add new Weak Relationship">
+                <Impl>
+                    <![CDATA[
+                        return this.def.collection.addNewRelationship(this.canvas, "weak");
+                    ]]>
+                </Impl>
+            </Action>
             <Action id="addNewAttribute" displayName="Add new Attribute">
                 <Impl>
                     <![CDATA[
@@ -105,7 +164,21 @@
             <Action id="addNewKeyAttribute" displayName="Add new Key Attribute">
                 <Impl>
                     <![CDATA[
-                        return this.def.collection.addNewAttribute(this.canvas);
+                        return this.def.collection.addNewAttribute(this.canvas, "key");
+                    ]]>
+                </Impl>
+            </Action>
+            <Action id="addNewDerivedAttribute" displayName="Add new Derived Attribute">
+                <Impl>
+                    <![CDATA[
+                        return this.def.collection.addNewAttribute(this.canvas, "derived");
+                    ]]>
+                </Impl>
+            </Action>
+            <Action id="addNewMultivaluedAttribute" displayName="Add new Multivalued Attribute">
+                <Impl>
+                    <![CDATA[
+                        return this.def.collection.addNewMultivaluedAttribute(this.canvas);
                     ]]>
                 </Impl>
             </Action>
@@ -176,6 +249,41 @@
             </PropertyGroup>
         </Properties>
         <Actions>
+            <Action id="addNewWeakRelationship" displayName="Add new Weak Relationship">
+                <Impl>
+                    <![CDATA[
+                        return this.def.collection.addNewRelationship(this.canvas, "weak");
+                    ]]>
+                </Impl>
+            </Action>
+            <Action id="addNewAttribute" displayName="Add new Attribute">
+                <Impl>
+                    <![CDATA[
+                        return this.def.collection.addNewAttribute(this.canvas);
+                    ]]>
+                </Impl>
+            </Action>
+            <Action id="addNewKeyAttribute" displayName="Add new Key Attribute">
+                <Impl>
+                    <![CDATA[
+                        return this.def.collection.addNewAttribute(this.canvas, "key");
+                    ]]>
+                </Impl>
+            </Action>
+            <Action id="addNewDerivedAttribute" displayName="Add new Derived Attribute">
+                <Impl>
+                    <![CDATA[
+                        return this.def.collection.addNewAttribute(this.canvas, "derived");
+                    ]]>
+                </Impl>
+            </Action>
+            <Action id="addNewMultivaluedAttribute" displayName="Add new Multivalued Attribute">
+                <Impl>
+                    <![CDATA[
+                        return this.def.collection.addNewMultivaluedAttribute(this.canvas);
+                    ]]>
+                </Impl>
+            </Action>
             <Action id="getConnectorOutlets">
                 <Impl>
                 <![CDATA[
@@ -257,6 +365,36 @@
                 <Property name="textAlign" displayName="Text Align" type="Alignment">1,1</Property>
             </PropertyGroup>
         </Properties>
+        <Actions>
+            <Action id="addNewAttribute" displayName="Add new Attribute">
+                <Impl>
+                    <![CDATA[
+                        return this.def.collection.addNewAttribute(this.canvas);
+                    ]]>
+                </Impl>
+            </Action>
+            <Action id="addNewKeyAttribute" displayName="Add new Key Attribute">
+                <Impl>
+                    <![CDATA[
+                        return this.def.collection.addNewAttribute(this.canvas, "key");
+                    ]]>
+                </Impl>
+            </Action>
+            <Action id="addNewDerivedAttribute" displayName="Add new Derived Attribute">
+                <Impl>
+                    <![CDATA[
+                        return this.def.collection.addNewAttribute(this.canvas, "derived");
+                    ]]>
+                </Impl>
+            </Action>
+            <Action id="addNewMultivaluedAttribute" displayName="Add new Multivalued Attribute">
+                <Impl>
+                    <![CDATA[
+                        return this.def.collection.addNewMultivaluedAttribute(this.canvas);
+                    ]]>
+                </Impl>
+            </Action>
+        </Actions>
         <Behaviors>
             <For ref="topArrow">
                 <StrokeColor>$strokeColor</StrokeColor>
@@ -351,6 +489,36 @@
                 <Property name="textAlign" displayName="Text Align" type="Alignment">1,1</Property>
             </PropertyGroup>
         </Properties>
+        <Actions>
+            <Action id="addNewAttribute" displayName="Add new Attribute">
+                <Impl>
+                    <![CDATA[
+                        return this.def.collection.addNewAttribute(this.canvas);
+                    ]]>
+                </Impl>
+            </Action>
+            <Action id="addNewKeyAttribute" displayName="Add new Key Attribute">
+                <Impl>
+                    <![CDATA[
+                        return this.def.collection.addNewAttribute(this.canvas, "key");
+                    ]]>
+                </Impl>
+            </Action>
+            <Action id="addNewDerivedAttribute" displayName="Add new Derived Attribute">
+                <Impl>
+                    <![CDATA[
+                        return this.def.collection.addNewAttribute(this.canvas, "derived");
+                    ]]>
+                </Impl>
+            </Action>
+            <Action id="addNewMultivaluedAttribute" displayName="Add new Multivalued Attribute">
+                <Impl>
+                    <![CDATA[
+                        return this.def.collection.addNewMultivaluedAttribute(this.canvas);
+                    ]]>
+                </Impl>
+            </Action>
+        </Actions>
         <Behaviors>
             <For ref="topArrow">
                 <StrokeColor>$strokeColor</StrokeColor>
@@ -484,8 +652,16 @@
                 <Property name="textAlign" displayName="Text Align" type="Alignment">1,1</Property>
             </PropertyGroup>
         </Properties>
+        <Actions>
+            <Action id="addNewEntity" displayName="Add new Entity">
+                <Impl>
+                    <![CDATA[
+                        return this.def.collection.addNewEntity(this.canvas);
+                    ]]>
+                </Impl>
+            </Action>
+        </Actions>
         <Behaviors>
-
             <!-- -->
             <For ref="topText">
                 <Font>$optionTextFont</Font>
@@ -650,6 +826,24 @@
                 <Property name="textAlign" displayName="Text Align" type="Alignment">1,1</Property>
             </PropertyGroup>
         </Properties>
+
+        <Actions>
+            <Action id="addNewEntity" displayName="Add new Entity">
+                <Impl>
+                    <![CDATA[
+                        return this.def.collection.addNewEntity(this.canvas);
+                    ]]>
+                </Impl>
+            </Action>
+            <Action id="addNewWeakEntity" displayName="Add new Weak Entity">
+                <Impl>
+                    <![CDATA[
+                        return this.def.collection.addNewEntity(this.canvas, "weak");
+                    ]]>
+                </Impl>
+            </Action>
+        </Actions>
+
         <Behaviors>
 
             <!-- -->
