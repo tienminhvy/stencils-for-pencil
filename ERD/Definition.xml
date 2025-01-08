@@ -402,7 +402,7 @@
 
     <Shape id="Relationship" displayName="Relationship" icon="icons/relationship.png">
         <Properties>
-            <PropertyGroup name="Relationship Attribute Texts">
+            <PropertyGroup name="Relationships">
                 <Property name="topText" displayName="Top relationship type" type="Enum" p:enumValues="['(0,1)|(0,1)', '(0,n)|(0,n)', '(1,1)|(1,1)', '(1,n)|(1,n)']">(0,1)</Property>
                 <Property name="bottomText" displayName="Bottom relationship type" type="Enum" p:enumValues="['(0,1)|(0,1)', '(0,n)|(0,n)', '(1,1)|(1,1)', '(1,n)|(1,n)']">(0,1)</Property>
                 <Property name="leftText" displayName="Left relationship type" type="Enum" p:enumValues="['(0,1)|(0,1)', '(0,n)|(0,n)', '(1,1)|(1,1)', '(1,n)|(1,n)']">(0,1)</Property>
