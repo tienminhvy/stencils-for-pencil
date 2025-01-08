@@ -12,27 +12,19 @@
     <Script comments="Extra script"><![CDATA[
         stencilDebug("collection list");
         collection.VIA_LENGTH = 10;
-        
+
         collection.addNewAttribute = function () {
-            var def, loc;
-            loc = this.canvas.getEventLocation(event, "withoutZoom");
-            
-            // Attribute
-            def = CollectionManager.shapeDefinition.locateDefinition("vy.tien.ERD:Attribute");
-            this.canvas.insertShapeImpl_(def, new Bound(loc.x, loc.y, null, null));
 
-            // Arrow
-            this.canvas.insertShapeImpl_(this.getArrowDef(), new Bound(loc.x, loc.y, null, null));
         }
-
-        collection.getArrowDef = function (mode) {
-            if (!mode) mode = "straight";
-            def = CollectionManager.shapeDefinition.locateDefinition("Evolus.Common:arrow");
-            def.getProperty("mode").initialValue = new Enum(mode);
-            def.getProperty("withStartArrow").initialValue = new Bool(false);
-            def.getProperty("withEndArrow").initialValue = new Bool(false);
-            return def;
-        }
+        
+        collection.buildConnectorOutletsWith = function (box) {
+            return systemOutlets = [
+                new Outlet("top-center", "ERDInput", box.w / 2, 0),
+                new Outlet("middle-left", "ERDInput", 0, box.h / 2),
+                new Outlet("middle-right", "ERDInput", box.w, box.h / 2),
+                new Outlet("bottom-center", "ERDInput", box.w / 2, box.h)
+            ];
+        };
     ]]></Script>
 
     <Properties>
@@ -56,7 +48,6 @@
         <Properties>
             <PropertyGroup>
                 <Property name="box" type="Dimension">181,45</Property>
-                <Property name="a" displayName="handle1" type="Handle" p:lockX="true" p:minY="0" p:maxY="$box.h/2" p:minX="$box.w/2" p:maxX="$box.w/2">50,0</Property>
             </PropertyGroup>
             <PropertyGroup name="Background">
                 <Property name="fillColor" displayName="Background Color" type="Color">
@@ -72,7 +63,7 @@
                 </Property>
             </PropertyGroup>
             <PropertyGroup name="Text">
-                <Property name="textContent" displayName="Text Content" type="PlainText">Entity</Property>
+                <Property name="textContent" displayName="Text Content" type="RichText">Entity</Property>
                 <Property name="textFont" displayName="Default Font" type="Font">
                     <E>$$defaultTextFontEntity</E>
                 </Property>
@@ -83,14 +74,11 @@
             </PropertyGroup>
         </Properties>
         <Actions>
-            <Action id="addNewAttribute" displayName="Add new Attribute">
+            <Action id="getConnectorOutlets">
                 <Impl>
-                    <![CDATA[
-                        selectedTargets = this.canvas.getSelectedTargets();
-                        var parent = selectedTargets[0];
-
-                        parent.def.collection.addNewAttribute();
-                    ]]>
+                <![CDATA[
+                    return this.def.collection.buildConnectorOutletsWith(this.getProperty("box"));
+                ]]>
                 </Impl>
             </Action>
         </Actions>
@@ -105,17 +93,19 @@
                 <Font>$textFont</Font>
                 <Fill>$textColor</Fill>
                 <Color>$textColor</Color>
-                <PlainTextContent>
-                    <Arg>$textContent</Arg>
-                    <Arg>new Bound(0 , $a.y, $box.w, $box.h - $a.y)</Arg>
+                <TextContent>$textContent</TextContent>
+                <BoxFit>
+                    <Arg>Bound.fromBox($box, 10)</Arg>
                     <Arg>$textAlign</Arg>
-                </PlainTextContent>
+                </BoxFit>
             </For>
         </Behaviors>
         <p:Content xmlns:p="http://www.evolus.vn/Namespace/Pencil"
             xmlns="http://www.w3.org/2000/svg">
             <rect id="rect" x="0" y="0" />
-            <text id="text" />
+            <foreignObject x="0" y="0" width="200" height="150" id="text">
+                <div xmlns="http://www.w3.org/1999/xhtml"></div>
+            </foreignObject>
         </p:Content>
     </Shape>
 
@@ -125,7 +115,6 @@
         <Properties>
             <PropertyGroup>
                 <Property name="box" type="Dimension">181,45</Property>
-                <Property name="a" displayName="handle1" type="Handle" p:lockX="true" p:minY="0" p:maxY="$box.h/2" p:minX="$box.w/2" p:maxX="$box.w/2">50,0</Property>
             </PropertyGroup>
             <PropertyGroup name="Background">
                 <Property name="fillColor" displayName="Background Color" type="Color">
@@ -141,7 +130,7 @@
                 </Property>
             </PropertyGroup>
             <PropertyGroup name="Text">
-                <Property name="textContent" displayName="Text Content" type="PlainText">Weak Entity</Property>
+                <Property name="textContent" displayName="Text Content" type="RichText">Weak Entity</Property>
                 <Property name="textFont" displayName="Default Font" type="Font">
                     <E>$$defaultTextFontEntity</E>
                 </Property>
@@ -151,6 +140,15 @@
                 <Property name="textAlign" displayName="Text Align" type="Alignment">1,1</Property>
             </PropertyGroup>
         </Properties>
+        <Actions>
+            <Action id="getConnectorOutlets">
+                <Impl>
+                <![CDATA[
+                    return this.def.collection.buildConnectorOutletsWith(this.getProperty("box"));
+                ]]>
+                </Impl>
+            </Action>
+        </Actions>
         <Behaviors>
             <For ref="innerRect">
                 <Fill>$fillColor</Fill>
@@ -168,18 +166,20 @@
                 <Font>$textFont</Font>
                 <Fill>$textColor</Fill>
                 <Color>$textColor</Color>
-                <PlainTextContent>
-                    <Arg>$textContent</Arg>
-                    <Arg>new Bound(0 , $a.y, $box.w, $box.h - $a.y)</Arg>
+                <TextContent>$textContent</TextContent>
+                <BoxFit>
+                    <Arg>Bound.fromBox($box, 10)</Arg>
                     <Arg>$textAlign</Arg>
-                </PlainTextContent>
+                </BoxFit>
             </For>
         </Behaviors>
         <p:Content xmlns:p="http://www.evolus.vn/Namespace/Pencil"
             xmlns="http://www.w3.org/2000/svg">
             <rect id="outerRect" x="0" y="0" />
             <rect id="innerRect" x="0" y="0" />
-            <text id="text" />
+            <foreignObject x="0" y="0" width="200" height="150" id="text">
+                <div xmlns="http://www.w3.org/1999/xhtml"></div>
+            </foreignObject>
         </p:Content>
     </Shape>
 
@@ -189,7 +189,14 @@
         <Properties>
             <PropertyGroup>
                 <Property name="box" type="Dimension">150,57</Property>
-                <Property name="a" displayName="handle1" type="Handle" p:lockX="true" p:minY="0" p:maxY="$box.h/2" p:minX="$box.w/2" p:maxX="$box.w/2">50,0</Property>
+                <Property displayName="Outpin #1 origin" name="outputPin1Origin" p:expressionX="$box.w / 2" p:expressionY="0" type="Point">50,0</Property>
+                <Property displayName="Outpin #1" name="outputPin1" p:connectTo="ERDInput" p:unconnectedValue="$outputPin1Origin" type="Handle">0,0</Property>
+                <Property displayName="Outpin #2 origin" name="outputPin2Origin" p:expressionX="$box.w" p:expressionY="$box.h / 2" type="Point">100,50</Property>
+                <Property displayName="Outpin #2" name="outputPin2" p:connectTo="ERDInput" p:unconnectedValue="$outputPin2Origin" type="Handle">0,0</Property>
+                <Property displayName="Outpin #3 origin" name="outputPin3Origin" p:expressionX="$box.w / 2" p:expressionY="$box.h" type="Point">50,100</Property>
+                <Property displayName="Outpin #3" name="outputPin3" p:connectTo="ERDInput" p:unconnectedValue="$outputPin3Origin" type="Handle">0,0</Property>
+                <Property displayName="Outpin #4 origin" name="outputPin4Origin" p:expressionX="0" p:expressionY="$box.h / 2" type="Point">0,50</Property>
+                <Property displayName="Outpin #4" name="outputPin4" p:connectTo="ERDInput" p:unconnectedValue="$outputPin4Origin" type="Handle">0,0</Property>
             </PropertyGroup>
             <PropertyGroup name="Background">
                 <Property name="fillColor" displayName="Background Color" type="Color">
@@ -205,7 +212,7 @@
                 </Property>
             </PropertyGroup>
             <PropertyGroup name="Text">
-                <Property name="textContent" displayName="Text Content" type="PlainText">Attribute</Property>
+                <Property name="textContent" displayName="Text Content" type="RichText">Attribute</Property>
                 <Property name="textFont" displayName="Default Font" type="Font">
                     <E>$$defaultTextFontAttr</E>
                 </Property>
@@ -216,6 +223,26 @@
             </PropertyGroup>
         </Properties>
         <Behaviors>
+            <For ref="outputArrrow1">
+                <StrokeColor>$strokeColor</StrokeColor>
+                <StrokeStyle>StrokeStyle.fromString("2|")</StrokeStyle>
+                <D>arrowTo([$outputPin1Origin], $outputPin1, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH * 0, false, false, false, true, 0)</D>
+            </For>
+            <For ref="outputArrrow2">
+                <StrokeColor>$strokeColor</StrokeColor>
+                <StrokeStyle>StrokeStyle.fromString("2|")</StrokeStyle>
+                <D>arrowTo([$outputPin2Origin], $outputPin2, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH * 0, false, false, false, true, 0)</D>
+            </For>
+            <For ref="outputArrrow3">
+                <StrokeColor>$strokeColor</StrokeColor>
+                <StrokeStyle>StrokeStyle.fromString("2|")</StrokeStyle>
+                <D>arrowTo([$outputPin3Origin], $outputPin3, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH * 0, false, false, false, true, 0)</D>
+            </For>
+            <For ref="outputArrrow4">
+                <StrokeColor>$strokeColor</StrokeColor>
+                <StrokeStyle>StrokeStyle.fromString("2|")</StrokeStyle>
+                <D>arrowTo([$outputPin4Origin], $outputPin4, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH * 0, false, false, false, true, 0)</D>
+            </For>
             <For ref="elli">
                 <Fill>$fillColor</Fill>
                 <StrokeColor>$strokeColor</StrokeColor>
@@ -230,17 +257,23 @@
                 <Font>$textFont</Font>
                 <Fill>$textColor</Fill>
                 <Color>$textColor</Color>
-                <PlainTextContent>
-                    <Arg>$textContent</Arg>
-                    <Arg>new Bound(0 , $a.y, $box.w, $box.h - $a.y)</Arg>
+                <TextContent>$textContent</TextContent>
+                <BoxFit>
+                    <Arg>Bound.fromBox($box, 10)</Arg>
                     <Arg>$textAlign</Arg>
-                </PlainTextContent>
+                </BoxFit>
             </For>
         </Behaviors>
         <p:Content xmlns:p="http://www.evolus.vn/Namespace/Pencil"
             xmlns="http://www.w3.org/2000/svg">
             <rect id="elli" x="0" y="0" />
-            <text id="text" />
+            <foreignObject x="0" y="0" width="200" height="150" id="text">
+                <div xmlns="http://www.w3.org/1999/xhtml"></div>
+            </foreignObject>
+            <path id="outputArrrow1" style="stroke-linejoin: round; fill: none;" />
+            <path id="outputArrrow2" style="stroke-linejoin: round; fill: none;" />
+            <path id="outputArrrow3" style="stroke-linejoin: round; fill: none;" />
+            <path id="outputArrrow4" style="stroke-linejoin: round; fill: none;" />
         </p:Content>
     </Shape>
 
@@ -250,7 +283,14 @@
         <Properties>
             <PropertyGroup>
                 <Property name="box" type="Dimension">150,57</Property>
-                <Property name="a" displayName="handle1" type="Handle" p:lockX="true" p:minY="0" p:maxY="$box.h/2" p:minX="$box.w/2" p:maxX="$box.w/2">50,0</Property>
+                <Property displayName="Outpin #1 origin" name="outputPin1Origin" p:expressionX="$box.w / 2" p:expressionY="0" type="Point">50,0</Property>
+                <Property displayName="Outpin #1" name="outputPin1" p:connectTo="ERDInput" p:unconnectedValue="$outputPin1Origin" type="Handle">0,0</Property>
+                <Property displayName="Outpin #2 origin" name="outputPin2Origin" p:expressionX="$box.w" p:expressionY="$box.h / 2" type="Point">100,50</Property>
+                <Property displayName="Outpin #2" name="outputPin2" p:connectTo="ERDInput" p:unconnectedValue="$outputPin2Origin" type="Handle">0,0</Property>
+                <Property displayName="Outpin #3 origin" name="outputPin3Origin" p:expressionX="$box.w / 2" p:expressionY="$box.h" type="Point">50,100</Property>
+                <Property displayName="Outpin #3" name="outputPin3" p:connectTo="ERDInput" p:unconnectedValue="$outputPin3Origin" type="Handle">0,0</Property>
+                <Property displayName="Outpin #4 origin" name="outputPin4Origin" p:expressionX="0" p:expressionY="$box.h / 2" type="Point">0,50</Property>
+                <Property displayName="Outpin #4" name="outputPin4" p:connectTo="ERDInput" p:unconnectedValue="$outputPin4Origin" type="Handle">0,0</Property>
             </PropertyGroup>
             <PropertyGroup name="Background">
                 <Property name="fillColor" displayName="Background Color" type="Color">
@@ -266,7 +306,7 @@
                 </Property>
             </PropertyGroup>
             <PropertyGroup name="Text">
-                <Property name="textContent" displayName="Text Content" type="PlainText">Multivalued Attribute</Property>
+                <Property name="textContent" displayName="Text Content" type="RichText">Multivalued Attribute</Property>
                 <Property name="textFont" displayName="Default Font" type="Font">
                     <E>$$defaultTextFontAttr</E>
                 </Property>
@@ -277,6 +317,26 @@
             </PropertyGroup>
         </Properties>
         <Behaviors>
+            <For ref="outputArrrow1">
+                <StrokeColor>$strokeColor</StrokeColor>
+                <StrokeStyle>StrokeStyle.fromString("2|")</StrokeStyle>
+                <D>arrowTo([$outputPin1Origin], $outputPin1, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH, false, false, false, true, 0)</D>
+            </For>
+            <For ref="outputArrrow2">
+                <StrokeColor>$strokeColor</StrokeColor>
+                <StrokeStyle>StrokeStyle.fromString("2|")</StrokeStyle>
+                <D>arrowTo([$outputPin2Origin], $outputPin2, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH, false, false, false, true, 0)</D>
+            </For>
+            <For ref="outputArrrow3">
+                <StrokeColor>$strokeColor</StrokeColor>
+                <StrokeStyle>StrokeStyle.fromString("2|")</StrokeStyle>
+                <D>arrowTo([$outputPin3Origin], $outputPin3, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH, false, false, false, true, 0)</D>
+            </For>
+            <For ref="outputArrrow4">
+                <StrokeColor>$strokeColor</StrokeColor>
+                <StrokeStyle>StrokeStyle.fromString("2|")</StrokeStyle>
+                <D>arrowTo([$outputPin4Origin], $outputPin4, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH, false, false, false, true, 0)</D>
+            </For>
             <For ref="innerElli">
                 <Fill>$fillColor</Fill>
                 <StrokeColor>$strokeColor</StrokeColor>
@@ -301,33 +361,37 @@
                 <Font>$textFont</Font>
                 <Fill>$textColor</Fill>
                 <Color>$textColor</Color>
-                <PlainTextContent>
-                    <Arg>$textContent</Arg>
-                    <Arg>new Bound(0 , $a.y, $box.w, $box.h - $a.y)</Arg>
+                <TextContent>$textContent</TextContent>
+                <BoxFit>
+                    <Arg>Bound.fromBox($box, 10)</Arg>
                     <Arg>$textAlign</Arg>
-                </PlainTextContent>
+                </BoxFit>
             </For>
         </Behaviors>
         <p:Content xmlns:p="http://www.evolus.vn/Namespace/Pencil"
             xmlns="http://www.w3.org/2000/svg">
             <rect id="outerElli" x="0" y="0" />
             <rect id="innerElli" x="0" y="0" />
-            <text id="text" />
+            <foreignObject x="0" y="0" width="200" height="150" id="text">
+                <div xmlns="http://www.w3.org/1999/xhtml"></div>
+            </foreignObject>
+            <path id="outputArrrow1" style="stroke-linejoin: round; fill: none;" />
+            <path id="outputArrrow2" style="stroke-linejoin: round; fill: none;" />
+            <path id="outputArrrow3" style="stroke-linejoin: round; fill: none;" />
+            <path id="outputArrrow4" style="stroke-linejoin: round; fill: none;" />
         </p:Content>
     </Shape>
 
-    <Shortcut to="Evolus.Common:ms-oval" displayName="Derived Attribute" icon="icons/derivedattribute.png">
-        <PropertyValue name="box">122,57</PropertyValue>
-        <PropertyValue name="textPadding">0,14</PropertyValue>
+    <Shortcut to="Attribute" displayName="Derived Attribute" icon="icons/derivedattribute.png">
+        <PropertyValue name="box">150,57</PropertyValue>
         <PropertyValue name="fillColor"><E>$$fillColor</E></PropertyValue>
         <PropertyValue name="strokeColor"><E>$$strokeColor</E></PropertyValue>
         <PropertyValue name="strokeStyle">2|5,5</PropertyValue>
         <PropertyValue name="textContent">Derived Attribute</PropertyValue>
         <PropertyValue name="textFont"><E>$$defaultTextFontAttr</E></PropertyValue>
     </Shortcut>
-    <Shortcut to="Evolus.Common:ms-oval" displayName="Key Attribute" icon="icons/keyattribute.png">
-        <PropertyValue name="box">122,57</PropertyValue>
-        <PropertyValue name="textPadding">0,14</PropertyValue>
+    <Shortcut to="Attribute" displayName="Key Attribute" icon="icons/keyattribute.png">
+        <PropertyValue name="box">150,57</PropertyValue>
         <PropertyValue name="fillColor"><E>$$fillColor</E></PropertyValue>
         <PropertyValue name="strokeColor"><E>$$strokeColor</E></PropertyValue>
         <PropertyValue name="textContent">&lt;span xmlns="http://www.w3.org/1999/xhtml" style="text-decoration-line: underline;"&gt;Key Attribute&lt;/span&gt;</PropertyValue>
