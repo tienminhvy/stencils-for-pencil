@@ -903,7 +903,7 @@
                 <StrokeColor>$strokeColor</StrokeColor>
                 <StrokeStyle>StrokeStyle.fromString("2|")</StrokeStyle>
                 <D><![CDATA[
-                    if ($rightAttributeType == "weak" && $outputPin1.meta) {[
+                    if ($topAttributeType == "weak" && $outputPin1.meta) {[
                         arrowTo([$outputPin1Origin], $outputPin1, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH*0, false, false, false, true, 0),
                         M($outputPin1.x + 6, $outputPin1.y),
                         L($outputPin1Origin.x + 6, $outputPin1Origin.y + 2)
@@ -917,7 +917,7 @@
                 <StrokeColor>$strokeColor</StrokeColor>
                 <StrokeStyle>StrokeStyle.fromString("2|")</StrokeStyle>
                 <D><![CDATA[
-                    if ($rightAttributeType == "weak" && $outputPin3.meta) {[
+                    if ($bottomAttributeType == "weak" && $outputPin3.meta) {[
                         arrowTo([$outputPin3Origin], $outputPin3, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH*0, false, false, false, true, 0),
                         M($outputPin3.x + 6, $outputPin3.y),
                         L($outputPin3Origin.x + 6, $outputPin3Origin.y - 2)
