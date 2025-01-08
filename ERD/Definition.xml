@@ -403,34 +403,10 @@
     <Shape id="Relationship" displayName="Relationship" icon="icons/relationship.png">
         <Properties>
             <PropertyGroup name="Relationship Attribute Texts">
-                <Property displayName="Top Attribute Text" name="topText" type="PlainText"
-                    p:editInfo="
-                    var targetBox = F.getObjectBoundingBox('topText');
-                    var sizeBox = F.textSize('topText');
-                    var newBox = new Bound(targetBox.x, targetBox.y + ((sizeBox.h / 2) - 10), Math.sqrt((sizeBox.w * sizeBox.w) + (sizeBox.h * sizeBox.h)) + 10 , 20);
-                    ({targetName: 'topText', bound: newBox
-                    , font: $optionTextFont, color: $optionTextColor, align: new Alignment(1, 1)})"><![CDATA[]]></Property>
-                <Property displayName="Right Attribute Text" name="rightText" type="PlainText"
-                    p:editInfo="
-                    var targetBox = F.getObjectBoundingBox('rightText');
-                    var sizeBox = F.textSize('rightText');
-                    var newBox = new Bound(targetBox.x, targetBox.y + ((sizeBox.h / 2) - 10), Math.sqrt((sizeBox.w * sizeBox.w) + (sizeBox.h * sizeBox.h)) + 10 , 20);
-                    ({targetName: 'rightText', bound: newBox
-                    , font: $optionTextFont, color: $optionTextColor, align: new Alignment(1, 1)})" ><![CDATA[]]></Property>
-                <Property displayName="Bottom Attribute Text" name="bottomText" type="PlainText"
-                    p:editInfo="
-                    var targetBox = F.getObjectBoundingBox('bottomText');
-                    var sizeBox = F.textSize('bottomText');
-                    var newBox = new Bound(targetBox.x, targetBox.y + ((sizeBox.h / 2) - 10), Math.sqrt((sizeBox.w * sizeBox.w) + (sizeBox.h * sizeBox.h)) + 10 , 20);
-                    ({targetName: 'bottomText', bound: newBox
-                    , font: $optionTextFont, color: $optionTextColor, align: new Alignment(1, 1)})"><![CDATA[]]></Property>
-                <Property displayName="Left Attribute Text" name="leftText" type="PlainText"
-                    p:editInfo="
-                    var targetBox = F.getObjectBoundingBox('leftText');
-                    var sizeBox = F.textSize('leftText');
-                    var newBox = new Bound(targetBox.x, targetBox.y + ((sizeBox.h / 2) - 10), Math.sqrt((sizeBox.w * sizeBox.w) + (sizeBox.h * sizeBox.h)) + 10 , 20);
-                    ({targetName: 'leftText', bound: newBox
-                    , font: $optionTextFont, color: $optionTextColor, align: new Alignment(1, 1)})"><![CDATA[]]></Property>
+                <Property name="topText" displayName="Top relationship type" type="Enum" p:enumValues="['(0,1)|(0,1)', '(0,n)|(0,n)', '(1,1)|(1,1)', '(1,n)|(1,n)']">(0,1)</Property>
+                <Property name="bottomText" displayName="Bottom relationship type" type="Enum" p:enumValues="['(0,1)|(0,1)', '(0,n)|(0,n)', '(1,1)|(1,1)', '(1,n)|(1,n)']">(0,1)</Property>
+                <Property name="leftText" displayName="Left relationship type" type="Enum" p:enumValues="['(0,1)|(0,1)', '(0,n)|(0,n)', '(1,1)|(1,1)', '(1,n)|(1,n)']">(0,1)</Property>
+                <Property name="rightText" displayName="Right relationship type" type="Enum" p:enumValues="['(0,1)|(0,1)', '(0,n)|(0,n)', '(1,1)|(1,1)', '(1,n)|(1,n)']">(0,1)</Property>
                 <Property displayName="Text Font" name="optionTextFont" type="Font">
                     <E>$$defaultTextFontAttr</E>
                 </Property>
@@ -480,68 +456,52 @@
                 <Font>$optionTextFont</Font>
                 <Fill>$optionTextColor</Fill>
                 <Visibility>$outputPin1.isConnected()</Visibility>
-            </For>
-            <For ref="topTextSpan">
-                <InnerText>$topText</InnerText>
-                <Attr>
-                    <Arg>"dy"</Arg>
-                    <Arg>0 - $optionTextFont.getPixelHeight() / 3</Arg>
-                </Attr>
-                <Attr>
-                    <Arg>"dx"</Arg>
-                    <Arg> 0 </Arg>
-                </Attr>
+                <BoxFit>
+                    <Arg>
+                        new Bound(($box.w / 2) + 16, 0 - 16, 35, 12);
+                    </Arg>
+                    <Arg>new Alignment(0,0)</Arg>
+                </BoxFit>
+                <TextContent>$topText</TextContent>
             </For>
 
             <For ref="rightText">
                 <Font>$optionTextFont</Font>
                 <Fill>$optionTextColor</Fill>
                 <Visibility>$outputPin2.isConnected()</Visibility>
-            </For>
-            <For ref="rightTextSpan">
-                <InnerText>$rightText</InnerText>
-                <Attr>
-                    <Arg>"dy"</Arg>
-                    <Arg>0 - $optionTextFont.getPixelHeight() / 3</Arg>
-                </Attr>
-                <Attr>
-                    <Arg>"dx"</Arg>
-                    <Arg> 0 </Arg>
-                </Attr>
+                <BoxFit>
+                    <Arg>
+                        new Bound($box.w + 12, ($box.h / 2) - 24, 35, 12);
+                    </Arg>
+                    <Arg>new Alignment(0,0)</Arg>
+                </BoxFit>
+                <TextContent>$rightText</TextContent>
             </For>
 
             <For ref="bottomText">
                 <Font>$optionTextFont</Font>
                 <Fill>$optionTextColor</Fill>
                 <Visibility>$outputPin3.isConnected()</Visibility>
-            </For>
-            <For ref="bottomTextSpan">
-                <InnerText>$bottomText</InnerText>
-                <Attr>
-                    <Arg>"dy"</Arg>
-                    <Arg>0 - $optionTextFont.getPixelHeight() / 3</Arg>
-                </Attr>
-                <Attr>
-                    <Arg>"dx"</Arg>
-                    <Arg> 0 </Arg>
-                </Attr>
+                <BoxFit>
+                    <Arg>
+                        new Bound(0 + 20, $box.h, 35, 12);
+                    </Arg>
+                    <Arg>new Alignment(0,0)</Arg>
+                </BoxFit>
+                <TextContent>$bottomText</TextContent>
             </For>
 
             <For ref="leftText">
                 <Font>$optionTextFont</Font>
                 <Fill>$optionTextColor</Fill>
                 <Visibility>$outputPin4.isConnected()</Visibility>
-            </For>
-            <For ref="leftTextSpan">
-                <InnerText>$leftText</InnerText>
-                <Attr>
-                    <Arg>"dy"</Arg>
-                    <Arg>0 - $optionTextFont.getPixelHeight() / 3</Arg>
-                </Attr>
-                <Attr>
-                    <Arg>"dx"</Arg>
-                    <Arg> 0 </Arg>
-                </Attr>
+                <BoxFit>
+                    <Arg>
+                        new Bound(0-35, ($box.h / 2)-24, 35, 12);
+                    </Arg>
+                    <Arg>new Alignment(0,0)</Arg>
+                </BoxFit>
+                <TextContent>$leftText</TextContent>
             </For>
 
             <For ref="topArrow">
@@ -585,26 +545,10 @@
             xmlns="http://www.w3.org/2000/svg">
             <path id="path" style="stroke-linejoin: round;" />
 
-            <text id="topText">
-                <textPath xlink:href="#topArrow" startOffset="50%" text-anchor="middle" alignment-baseline="middle">
-                    <tspan id="topTextSpan" dy="-5"></tspan>
-                </textPath>
-            </text>
-            <text id="rightText">
-                <textPath xlink:href="#rightArrow" startOffset="50%" text-anchor="middle" alignment-baseline="middle">
-                    <tspan id="rightTextSpan" dy="-5"></tspan>
-                </textPath>
-            </text>
-            <text id="bottomText">
-                <textPath xlink:href="#bottomArrow" startOffset="50%" text-anchor="middle" alignment-baseline="middle">
-                    <tspan id="bottomTextSpan" dy="-5"></tspan>
-                </textPath>
-            </text>
-            <text id="leftText">
-                <textPath xlink:href="#leftArrow" startOffset="50%" text-anchor="middle" alignment-baseline="middle-left">
-                    <tspan id="leftTextSpan" dy="-5"></tspan>
-                </textPath>
-            </text>
+            <text id="topText" />
+            <text id="rightText" />
+            <text id="bottomText" />
+            <text id="leftText" />
 
             <foreignObject x="0" y="0" width="200" height="150" id="text">
                 <div xmlns="http://www.w3.org/1999/xhtml"></div>
