@@ -6,7 +6,7 @@
     id="vy.tien.ERD"
     displayName="ERD"
     description="List of shapes in an Entity-Relationship diagram (ERD). Inspired by Evolus' Common and Flowchart stencils."
-    author="vy.tien@evolus.vn"
+    author="Vy Tien (vy.tien@evolus.vn)"
     url="https://pencil.evolus.vn">
     
     <Script comments="Extra script"><![CDATA[
