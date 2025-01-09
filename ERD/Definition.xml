@@ -1016,7 +1016,7 @@
         <PropertyValue name="endPin">133,0</PropertyValue>
         <PropertyValue name="withStartArrow">false</PropertyValue>
         <PropertyValue name="withEndArrow">false</PropertyValue>
-        <PropertyValue name="mode">straight</PropertyValue>
+        <PropertyValue name="mode">multi-straight</PropertyValue>
         <PropertyValue name="strokeColor"><E>$$strokeColor</E></PropertyValue>
         <PropertyValue name="textContent">(0,1)</PropertyValue>
         <PropertyValue name="textFont"><E>$$defaultTextFontAttr</E></PropertyValue>
@@ -1025,7 +1025,7 @@
         <PropertyValue name="endPin">133,0</PropertyValue>
         <PropertyValue name="withStartArrow">false</PropertyValue>
         <PropertyValue name="withEndArrow">false</PropertyValue>
-        <PropertyValue name="mode">straight</PropertyValue>
+        <PropertyValue name="mode">multi-straight</PropertyValue>
         <PropertyValue name="strokeColor"><E>$$strokeColor</E></PropertyValue>
         <PropertyValue name="textContent">(0,n)</PropertyValue>
         <PropertyValue name="textFont"><E>$$defaultTextFontAttr</E></PropertyValue>
@@ -1034,7 +1034,7 @@
         <PropertyValue name="endPin">133,0</PropertyValue>
         <PropertyValue name="withStartArrow">false</PropertyValue>
         <PropertyValue name="withEndArrow">false</PropertyValue>
-        <PropertyValue name="mode">straight</PropertyValue>
+        <PropertyValue name="mode">multi-straight</PropertyValue>
         <PropertyValue name="strokeColor"><E>$$strokeColor</E></PropertyValue>
         <PropertyValue name="textContent">(1,1)</PropertyValue>
         <PropertyValue name="textFont"><E>$$defaultTextFontAttr</E></PropertyValue>
@@ -1043,7 +1043,7 @@
         <PropertyValue name="endPin">133,0</PropertyValue>
         <PropertyValue name="withStartArrow">false</PropertyValue>
         <PropertyValue name="withEndArrow">false</PropertyValue>
-        <PropertyValue name="mode">straight</PropertyValue>
+        <PropertyValue name="mode">multi-straight</PropertyValue>
         <PropertyValue name="strokeColor"><E>$$strokeColor</E></PropertyValue>
         <PropertyValue name="textContent">(1,n)</PropertyValue>
         <PropertyValue name="textFont"><E>$$defaultTextFontAttr</E></PropertyValue>
