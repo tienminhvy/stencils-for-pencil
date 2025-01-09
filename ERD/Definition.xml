@@ -783,13 +783,13 @@
         <Properties>
             <PropertyGroup name="Relationships">
                 <Property name="topText" displayName="Top Relationship Type" type="Enum" p:enumValues="['(0,1)|(0,1)', '(0,n)|(0,n)', '(1,1)|(1,1)', '(1,n)|(1,n)']">(0,1)</Property>
-                <Property name="topAttributeType" displayName="Top Entity Type" type="Enum" p:enumValues="['weak|Entity Attribute', 'other|Other']">weak</Property>
+                <Property name="topAttributeType" displayName="Top Entity Type" type="Enum" p:enumValues="['weak|Weak Entity', 'other|Other']">weak</Property>
                 <Property name="bottomText" displayName="Bottom Relationship Type" type="Enum" p:enumValues="['(0,1)|(0,1)', '(0,n)|(0,n)', '(1,1)|(1,1)', '(1,n)|(1,n)']">(0,1)</Property>
-                <Property name="bottomAttributeType" displayName="Bottom Entity Type" type="Enum" p:enumValues="['weak|Entity Attribute', 'other|Other']">weak</Property>
+                <Property name="bottomAttributeType" displayName="Bottom Entity Type" type="Enum" p:enumValues="['weak|Weak Entity', 'other|Other']">weak</Property>
                 <Property name="leftText" displayName="Left Relationship Type" type="Enum" p:enumValues="['(0,1)|(0,1)', '(0,n)|(0,n)', '(1,1)|(1,1)', '(1,n)|(1,n)']">(0,1)</Property>
-                <Property name="leftAttributeType" displayName="Left Entity Type" type="Enum" p:enumValues="['weak|Entity Attribute', 'other|Other']">weak</Property>
+                <Property name="leftAttributeType" displayName="Left Entity Type" type="Enum" p:enumValues="['weak|Weak Entity', 'other|Other']">weak</Property>
                 <Property name="rightText" displayName="Right Relationship Type" type="Enum" p:enumValues="['(0,1)|(0,1)', '(0,n)|(0,n)', '(1,1)|(1,1)', '(1,n)|(1,n)']">(0,1)</Property>
-                <Property name="rightAttributeType" displayName="Right Entity Type" type="Enum" p:enumValues="['weak|Entity Attribute', 'other|Other']">weak</Property>
+                <Property name="rightAttributeType" displayName="Right Entity Type" type="Enum" p:enumValues="['weak|Weak Entity', 'other|Other']">weak</Property>
                 <Property displayName="Text Font" name="optionTextFont" type="Font">
                     <E>$$defaultTextFontAttr</E>
                 </Property>
