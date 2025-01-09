@@ -529,22 +529,22 @@
             <For ref="topArrow">
                 <StrokeColor>$strokeColor</StrokeColor>
                 <StrokeStyle>StrokeStyle.fromString("2|")</StrokeStyle>
-                <D>arrowTo([$outputPin1Origin], $outputPin1, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH, false, false, false, true, 0)</D>
+                <D>arrowTo([$outputPin1Origin], $outputPin1, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH * 0, false, false, false, true, 0)</D>
             </For>
             <For ref="rightArrow">
                 <StrokeColor>$strokeColor</StrokeColor>
                 <StrokeStyle>StrokeStyle.fromString("2|")</StrokeStyle>
-                <D>arrowTo([$outputPin2Origin], $outputPin2, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH, false, false, false, true, 0)</D>
+                <D>arrowTo([$outputPin2Origin], $outputPin2, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH * 0, false, false, false, true, 0)</D>
             </For>
             <For ref="bottomArrow">
                 <StrokeColor>$strokeColor</StrokeColor>
                 <StrokeStyle>StrokeStyle.fromString("2|")</StrokeStyle>
-                <D>arrowTo([$outputPin3Origin], $outputPin3, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH, false, false, false, true, 0)</D>
+                <D>arrowTo([$outputPin3Origin], $outputPin3, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH * 0, false, false, false, true, 0)</D>
             </For>
             <For ref="leftArrow">
                 <StrokeColor>$strokeColor</StrokeColor>
                 <StrokeStyle>StrokeStyle.fromString("2|")</StrokeStyle>
-                <D>arrowTo([$outputPin4Origin], $outputPin4, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH, false, false, false, true, 0)</D>
+                <D>arrowTo([$outputPin4Origin], $outputPin4, StrokeStyle.fromString("2|").w, collection.VIA_LENGTH * 0, false, false, false, true, 0)</D>
             </For>
             <For ref="innerElli">
                 <Fill>$fillColor</Fill>
