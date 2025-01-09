@@ -5,7 +5,7 @@
 
     id="vy.tien.ERD"
     displayName="ERD"
-    description="List of shapes in an ER diagram (ERD). Inspired by Evolus' Common and Flowchart stencils."
+    description="List of shapes in an Entity-Relationship diagram (ERD). Inspired by Evolus' Common and Flowchart stencils."
     author="vy.tien@evolus.vn"
     url="https://pencil.evolus.vn">
     
@@ -85,10 +85,14 @@
         
         collection.buildConnectorOutletsWith = function (box) {
             return systemOutlets = [
+                new Outlet("top-left", "ERDInput", 0, 0),
                 new Outlet("top-center", "ERDInput", box.w / 2, 0),
+                new Outlet("top-right", "ERDInput", box.w, 0),
                 new Outlet("middle-left", "ERDInput", 0, box.h / 2),
                 new Outlet("middle-right", "ERDInput", box.w, box.h / 2),
-                new Outlet("bottom-center", "ERDInput", box.w / 2, box.h)
+                new Outlet("bottom-left", "ERDInput", 0, box.h),
+                new Outlet("bottom-center", "ERDInput", box.w / 2, box.h),
+                new Outlet("bottom-right", "ERDInput", box.w, box.h),
             ];
         };
     ]]></Script>
@@ -618,7 +622,7 @@
                 </Property>
             </PropertyGroup>
             <PropertyGroup>
-                <Property name="box" type="Dimension">80,35</Property>
+                <Property name="box" type="Dimension">125,50</Property>
                 <Property displayName="Outpin #1 origin" name="outputPin1Origin" p:expressionX="$box.w / 2" p:expressionY="0" type="Point">50,0</Property>
                 <Property displayName="Outpin #1" name="outputPin1" p:connectTo="ERDInput" p:unconnectedValue="$outputPin1Origin" type="Handle">0,0</Property>
                 <Property displayName="Outpin #2 origin" name="outputPin2Origin" p:expressionX="$box.w" p:expressionY="$box.h / 2" type="Point">100,50</Property>
@@ -792,7 +796,7 @@
                 </Property>
             </PropertyGroup>
             <PropertyGroup>
-                <Property name="box" type="Dimension">80,35</Property>
+                <Property name="box" type="Dimension">145,60</Property>
                 <Property displayName="Outpin #1 origin" name="outputPin1Origin" p:expressionX="$box.w / 2" p:expressionY="0" type="Point">50,0</Property>
                 <Property displayName="Outpin #1" name="outputPin1" p:connectTo="ERDInput" p:unconnectedValue="$outputPin1Origin" type="Handle">0,0</Property>
                 <Property displayName="Outpin #2 origin" name="outputPin2Origin" p:expressionX="$box.w" p:expressionY="$box.h / 2" type="Point">100,50</Property>
