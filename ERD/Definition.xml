@@ -5,7 +5,7 @@
 
     id="vy.tien.ERD"
     displayName="ERD"
-    description="List of shapes in an ER diagram (ERD)."
+    description="List of shapes in an ER diagram (ERD). Inspired by Evolus' Common and Flowchart stencils."
     author="vy.tien@evolus.vn"
     url="https://pencil.evolus.vn">
     
@@ -331,7 +331,7 @@
     <Shape id="Attribute" displayName="Attribute" icon="icons/attribute.png">
         <Properties>
             <PropertyGroup>
-                <Property name="box" type="Dimension">150,57</Property>
+                <Property name="box" type="Dimension">80,35</Property>
                 <Property displayName="Outpin #1 origin" name="outputPin1Origin" p:expressionX="$box.w / 2" p:expressionY="0" type="Point">50,0</Property>
                 <Property displayName="Outpin #1" name="outputPin1" p:connectTo="ERDInput" p:unconnectedValue="$outputPin1Origin" type="Handle">0,0</Property>
                 <Property displayName="Outpin #2 origin" name="outputPin2Origin" p:expressionX="$box.w" p:expressionY="$box.h / 2" type="Point">100,50</Property>
@@ -455,7 +455,7 @@
     <Shape id="MultivaluedAttribute" displayName="Multivalued Attribute" icon="icons/multivaluedattribute.png">
         <Properties>
             <PropertyGroup>
-                <Property name="box" type="Dimension">150,57</Property>
+                <Property name="box" type="Dimension">80,35</Property>
                 <Property displayName="Outpin #1 origin" name="outputPin1Origin" p:expressionX="$box.w / 2" p:expressionY="0" type="Point">50,0</Property>
                 <Property displayName="Outpin #1" name="outputPin1" p:connectTo="ERDInput" p:unconnectedValue="$outputPin1Origin" type="Handle">0,0</Property>
                 <Property displayName="Outpin #2 origin" name="outputPin2Origin" p:expressionX="$box.w" p:expressionY="$box.h / 2" type="Point">100,50</Property>
@@ -586,7 +586,7 @@
     </Shape>
 
     <Shortcut id="DerivedAttribute" to="Attribute" displayName="Derived Attribute" icon="icons/derivedattribute.png">
-        <PropertyValue name="box">150,57</PropertyValue>
+        <PropertyValue name="box">80,35</PropertyValue>
         <PropertyValue name="fillColor"><E>$$fillColor</E></PropertyValue>
         <PropertyValue name="strokeColor"><E>$$strokeColor</E></PropertyValue>
         <PropertyValue name="strokeStyle">2|5,5</PropertyValue>
@@ -594,7 +594,7 @@
         <PropertyValue name="textFont"><E>$$defaultTextFontAttr</E></PropertyValue>
     </Shortcut>
     <Shortcut id="KeyAttribute" to="Attribute" displayName="Key Attribute" icon="icons/keyattribute.png">
-        <PropertyValue name="box">150,57</PropertyValue>
+        <PropertyValue name="box">80,35</PropertyValue>
         <PropertyValue name="fillColor"><E>$$fillColor</E></PropertyValue>
         <PropertyValue name="strokeColor"><E>$$strokeColor</E></PropertyValue>
         <PropertyValue name="textContent">&lt;span xmlns="http://www.w3.org/1999/xhtml" style="text-decoration-line: underline;"&gt;Key Attribute&lt;/span&gt;</PropertyValue>
@@ -618,7 +618,7 @@
                 </Property>
             </PropertyGroup>
             <PropertyGroup>
-                <Property name="box" type="Dimension">150,57</Property>
+                <Property name="box" type="Dimension">80,35</Property>
                 <Property displayName="Outpin #1 origin" name="outputPin1Origin" p:expressionX="$box.w / 2" p:expressionY="0" type="Point">50,0</Property>
                 <Property displayName="Outpin #1" name="outputPin1" p:connectTo="ERDInput" p:unconnectedValue="$outputPin1Origin" type="Handle">0,0</Property>
                 <Property displayName="Outpin #2 origin" name="outputPin2Origin" p:expressionX="$box.w" p:expressionY="$box.h / 2" type="Point">100,50</Property>
@@ -792,7 +792,7 @@
                 </Property>
             </PropertyGroup>
             <PropertyGroup>
-                <Property name="box" type="Dimension">150,57</Property>
+                <Property name="box" type="Dimension">80,35</Property>
                 <Property displayName="Outpin #1 origin" name="outputPin1Origin" p:expressionX="$box.w / 2" p:expressionY="0" type="Point">50,0</Property>
                 <Property displayName="Outpin #1" name="outputPin1" p:connectTo="ERDInput" p:unconnectedValue="$outputPin1Origin" type="Handle">0,0</Property>
                 <Property displayName="Outpin #2 origin" name="outputPin2Origin" p:expressionX="$box.w" p:expressionY="$box.h / 2" type="Point">100,50</Property>
